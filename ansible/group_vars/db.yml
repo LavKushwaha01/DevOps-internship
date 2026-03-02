@@ -1,0 +1,17 @@
+
+
+mysql_bind_address: "0.0.0.0"
+
+postgres_listen_addresses: "*"
+
+prometheus_scrape_interval: 15s
+
+db_log_retention_days: 7
+
+pg_db_name: sample_pg_db
+pg_user: sample_pg_user
+pg_user_password: StrongPassword123
+
+mysql_db_name: sample_db
+mysql_user: sample_user
+mysql_user_password: StrongPassword123

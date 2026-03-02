@@ -1,0 +1,69 @@
+---
+# Install Node Exporter (runs on both hosts)
+- name: Install Node Exporter
+  apt:
+    name: prometheus-node-exporter
+    state: present
+    update_cache: yes
+
+- name: Start Node Exporter
+  service:
+    name: prometheus-node-exporter
+    state: started
+    enabled: yes
+
+# Only install Prometheus + Grafana on Bastion
+- name: Install Prometheus
+  apt:
+    name: prometheus
+    state: present
+  when: inventory_hostname in groups['app']
+
+- name: Deploy Prometheus config
+  template:
+    src: prometheus.yml.j2
+    dest: /etc/prometheus/prometheus.yml
+  when: inventory_hostname in groups['app']
+  notify: Restart Prometheus
+
+- name: Install required packages for Grafana
+  apt:
+    name:
+      - apt-transport-https
+      - software-properties-common
+      - wget
+      - gnupg
+    state: present
+  when: inventory_hostname in groups['app']
+
+- name: Add Grafana GPG key
+  shell: |
+    wget -q -O - https://packages.grafana.com/gpg.key | gpg --dearmor -o /usr/share/keyrings/grafana.gpg
+  args:
+    creates: /usr/share/keyrings/grafana.gpg
+  when: inventory_hostname in groups['app']
+
+- name: Add Grafana repository
+  copy:
+    dest: /etc/apt/sources.list.d/grafana.list
+    content: |
+      deb [signed-by=/usr/share/keyrings/grafana.gpg] https://packages.grafana.com/oss/deb stable main
+  when: inventory_hostname in groups['app']
+
+- name: Update apt cache
+  apt:
+    update_cache: yes
+  when: inventory_hostname in groups['app']
+
+- name: Install Grafana
+  apt:
+    name: grafana
+    state: present
+  when: inventory_hostname in groups['app']
+
+- name: Start Grafana
+  service:
+    name: grafana-server
+    state: started
+    enabled: yes
+  when: inventory_hostname in groups['app']

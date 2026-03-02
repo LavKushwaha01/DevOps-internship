@@ -1,0 +1,41 @@
+---
+- name: Install MySQL
+  apt:
+    name: mysql-server
+    state: present
+    update_cache: yes
+
+- name: Start MySQL
+  service:
+    name: mysql
+    state: started
+    enabled: yes
+
+# Required for Ansible MySQL modules
+- name: Install Python dependencies
+  apt:
+    name:
+      - python3-pip
+    state: present
+
+- name: Install PyMySQL driver
+  pip:
+    name: PyMySQL
+    executable: pip3
+
+# Create Database
+- name: Create MySQL Database
+  community.mysql.mysql_db:
+    name: "{{ mysql_db_name }}"
+    state: present
+    login_unix_socket: /var/run/mysqld/mysqld.sock
+
+# Create User
+- name: Create MySQL User
+  community.mysql.mysql_user:
+    name: "{{ mysql_user }}"
+    password: "{{ mysql_user_password }}"
+    priv: "{{ mysql_db_name }}.*:ALL"
+    host: "%"
+    state: present
+    login_unix_socket: /var/run/mysqld/mysqld.sock

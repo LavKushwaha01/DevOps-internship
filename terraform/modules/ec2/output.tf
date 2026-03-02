@@ -1,0 +1,26 @@
+
+output "bastion_instance_id" {
+  description = "Bastion EC2 Instance ID"
+  value       = aws_instance.bastion.id
+}
+
+output "bastion_public_ip" {
+  description = "Public IP of Bastion"
+  value       = aws_instance.bastion.public_ip
+}
+
+output "bastion_private_ip" {
+  description = "Private IP of Bastion"
+  value       = aws_instance.bastion.private_ip
+}
+
+
+output "db_instance_id" {
+  description = "Private DB EC2 Instance ID"
+  value       = aws_instance.db.id
+}
+
+output "db_private_ip" {
+  description = "Private IP of DB"
+  value       = aws_instance.db.private_ip
+}

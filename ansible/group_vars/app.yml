@@ -1,0 +1,8 @@
+# ansible/group_vars/app.yml
+
+nginx_port: 80
+
+docker_swarm_advertise_addr: "{{ ansible_default_ipv4.address }}"
+
+app_name: myapp
+app_env: production

@@ -1,0 +1,16 @@
+---
+- hosts: app
+  become: yes
+  roles:
+    - nginx
+    - docker
+    - monitoring
+    - logrotate
+
+- hosts: db
+  become: yes
+  roles:
+    - mysql
+    - postgresql
+    - logrotate
+    - monitoring

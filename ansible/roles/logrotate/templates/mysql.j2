@@ -1,0 +1,10 @@
+/var/log/mysql/*.log {
+    daily
+    rotate 7
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    create 640 mysql adm
+}

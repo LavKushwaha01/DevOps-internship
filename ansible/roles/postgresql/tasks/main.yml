@@ -1,0 +1,44 @@
+---
+- name: Install PostgreSQL
+  apt:
+    name:
+      - postgresql
+      - postgresql-contrib
+      - python3-psycopg2
+      - acl
+    state: present
+    update_cache: yes
+
+- name: Start PostgreSQL
+  service:
+    name: postgresql
+    state: started
+    enabled: yes
+
+# Create Database
+- name: Create PostgreSQL Database
+  become: yes
+  become_user: postgres
+  community.postgresql.postgresql_db:
+    name: "{{ pg_db_name }}"
+    state: present
+
+# Create User
+- name: Create PostgreSQL User
+  become: yes
+  become_user: postgres
+  community.postgresql.postgresql_user:
+    name: "{{ pg_user }}"
+    password: "{{ pg_user_password }}"
+    state: present
+
+# Grant Privileges
+- name: Grant privileges on database
+  become: yes
+  become_user: postgres
+  community.postgresql.postgresql_privs:
+    database: "{{ pg_db_name }}"
+    roles: "{{ pg_user }}"
+    privs: ALL
+    type: database
+    state: present

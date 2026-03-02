@@ -1,0 +1,10 @@
+Host bastion
+    HostName 3.215.22.176
+    User ubuntu
+    IdentityFile /home/lav/Desktop/DevOps-project/terraform/modules/key-pair/dev-key.pem
+
+Host db
+    HostName 10.0.2.213
+    User ubuntu
+    IdentityFile /home/lav/Desktop/DevOps-project/terraform/modules/key-pair/dev-key.pem
+    ProxyJump bastion

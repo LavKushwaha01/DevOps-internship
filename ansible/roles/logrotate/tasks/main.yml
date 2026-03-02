@@ -1,0 +1,41 @@
+---
+- name: Ensure logrotate is installed
+  apt:
+    name: logrotate
+    state: present
+    update_cache: yes
+
+
+- name: Configure MySQL log rotation
+  template:
+    src: mysql.j2
+    dest: /etc/logrotate.d/mysql-custom
+    owner: root
+    group: root
+    mode: '0644'
+  when: inventory_hostname in groups['db']
+
+
+- name: Configure PostgreSQL log rotation
+  template:
+    src: postgresql.j2
+    dest: /etc/logrotate.d/postgresql-custom
+    owner: root
+    group: root
+    mode: '0644'
+  when: inventory_hostname in groups['db']
+
+
+- name: Configure Nginx log rotation
+  template:
+    src: nginx.j2
+    dest: /etc/logrotate.d/nginx-custom
+    owner: root
+    group: root
+    mode: '0644'
+  when: inventory_hostname in groups['app']
+
+
+- name: Test logrotate configuration
+  command: logrotate -d /etc/logrotate.conf
+  changed_when: false
