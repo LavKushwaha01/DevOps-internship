@@ -1,6 +1,7 @@
 # End-to-End DevOps Infrastructure Automation Project
 
 ---
+Loom video: https://www.loom.com/share/3127257257164d6bbb1266ff4d4dcf3e
 
 ## Project Overview
 
